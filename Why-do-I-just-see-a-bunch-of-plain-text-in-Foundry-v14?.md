@@ -12,10 +12,10 @@ Whatever the intention, the effect is clear: Foundry wants modules to work insid
 
 The good news is that this limitation is relatively easy to fix.
 
-The simplest way is to set up a program that sits between Foundry and your users that can override the change made in v14.361. In technical jargon, this is called a "reverse proxy server".
+A "reverse proxy" is a program that sits between Foundry and your users. It can override the change made in v14.361, telling browsers to again interpret html as more than just plaint ext.
 
-One of the simpler reverse proxy servers you can set up is a program called Caddy.
-
+One of the simpler reverse proxy you can set up is a program called Caddy.
+https://caddyserver.com/docs/install
 
 To configure caddy, we need to create a file named `Caddyfile` with the following content:
 ```
