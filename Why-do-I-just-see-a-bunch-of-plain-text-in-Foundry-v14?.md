@@ -69,6 +69,7 @@ Another approach is to patch Foundry's server handling directly. This avoids the
 
 The file we need to edit is `express.mjs`, which is located inside the Foundry applications directory, under `resources/app/dist/server/`. (On MacOS, you'll have to right click on the .app file and select "Show Package Contents" to see this directory.)
 
+## v14.363, v14.364
 Search and find this command:
 
 ```javascript
