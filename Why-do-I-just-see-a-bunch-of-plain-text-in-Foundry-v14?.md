@@ -10,23 +10,22 @@ Whatever the intention, the effect is clear: Foundry wants modules to work insid
 
 The good news is that this limitation is relatively easy to fix.
 
-# Solution 1: Set up a reverse proxy
-
+# Solution 1: Use a reverse proxy
 
 A "reverse proxy" is a program that sits between Foundry and your users. It can override the change made in v14.361, telling browsers to again interpret html correctly.
-
-## Setup
 
 One of the simpler reverse proxy you can set up is a program called Caddy.
 https://caddyserver.com/docs/install
 
-### For Windows 10/11:
+## Setup
+
+### Windows 10/11:
 Install caddy by opening up a command prompt (cmd.exe) and running winget:
 ```
 winget install -e --id CaddyServer.Caddy
 ```
 
-### For MacOS:
+### MacOS:
 Setup the homebrew package manager (you can skip this step if you know you have it already):
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -68,7 +67,7 @@ Everything should work exactly the same as before, except html pages will contin
 
 Another approach is to patch Foundry's server handling directly. This avoids the need for a separate program, but it will need to be replaced each time you update Foundry to a new version.
 
-The file we need to edit is `express.mjs`, which is located inside the Foundry program directory, under `resources/app/dist/server/`.
+The file we need to edit is `express.mjs`, which is located inside the Foundry applications directory, under `resources/app/dist/server/`. (On MacOS, you'll have to right click on the .app file and select "Show Package Contents" to see this directory.)
 
 Search and find this command:
 
@@ -83,3 +82,24 @@ static#n(e,s){}
 ```
 
 This removes the content type conversion completely, allowing HTML to be interpreted correctly again.
+
+# Solution 3: Cloudflare worker
+
+This is the simplest and cleanest solution, but it requires you to have own domain name with cloudflare. Create a worker attached to your whole domain or the `/modules/tablemate/index.html` path. Use code like this:
+
+```javascript
+export default {
+  async fetch(request) {
+    const response = await fetch(request)
+    const url = new URL(request.url)
+
+    if (!url.pathname.endsWith('.html')) {
+      return response
+    }
+
+    const newResponse = new Response(response.body, response)
+    newResponse.headers.set('Content-Type', 'text/html; charset=utf-8')
+    return newResponse
+  }
+}
+```
