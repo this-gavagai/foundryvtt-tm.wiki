@@ -12,12 +12,33 @@ Whatever the intention, the effect is clear: Foundry wants modules to work insid
 
 The good news is that this limitation is relatively easy to fix.
 
-A "reverse proxy" is a program that sits between Foundry and your users. It can override the change made in v14.361, telling browsers to again interpret html as more than just plaint ext.
+A "reverse proxy" is a program that sits between Foundry and your users. It can override the change made in v14.361, telling browsers to again interpret html correctly.
+
+## Setup
 
 One of the simpler reverse proxy you can set up is a program called Caddy.
 https://caddyserver.com/docs/install
 
-To configure caddy, we need to create a file named `Caddyfile` with the following content:
+### For Windows 10/11:
+Install caddy by opening up a command prompt (cmd.exe) and running winget:
+```
+winget install -e --id CaddyServer.Caddy
+```
+
+### For MacOS:
+Setup the homebrew package manager (you can skip this step if you know you have it already):
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Install caddy:
+```
+brew install caddy
+```
+
+## Using Caddy
+
+Once we've got caddy installed, we need to tell it how to behave. For that, we need to create a file named `Caddyfile` with the following content. Create this file wherever you want.
 ```
 :30030 {
 	@tablemate path /modules/tablemate/index.html
@@ -32,4 +53,11 @@ To configure caddy, we need to create a file named `Caddyfile` with the followin
 }
 ```
 
+Finally, go to the directory where you created `Caddyfile` and run the command:
+```
+caddy run
+```
 
+Your server should be running. Now, all you need to do is give your players the new url location. It should be exactly the same as what you were sending before, but change the port (30000) to the new reverse proxy port (30030). 
+
+Everything should work exactly the same as before, except html pages will continue to be delivered properly.
