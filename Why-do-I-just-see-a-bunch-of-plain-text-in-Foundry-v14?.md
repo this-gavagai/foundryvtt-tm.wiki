@@ -39,7 +39,7 @@ brew install caddy
 ## Using Caddy
 
 Once we've got caddy installed, we need to tell it how to behave. For that, we need to create a file named `Caddyfile` with the following content. Create this file wherever you want.
-```
+```caddy
 :30030 {
 	@tablemate path /modules/tablemate/index.html
 	handle @tablemate {
@@ -71,13 +71,13 @@ The file we need to edit is `express.mjs`, which is located inside the Foundry a
 
 Search and find this command:
 
-```
+```javascript
 static#n(e,s){const t=mime.lookup(s.replace(/[\s.]+$/,""));"text/html"!==t&&"application/xhtml+xml"!==t||(logger.debug(`Serving ${s} with a Content-Type of "text/plain"`),e.contentType("text/plain"))}
 ```
 
 ...and replace it with this:
 
-```
+```javascript
 static#n(e,s){}
 ```
 
