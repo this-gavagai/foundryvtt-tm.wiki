@@ -21,18 +21,18 @@ https://caddyserver.com/docs/install
 
 ### Windows 10/11:
 Install caddy by opening up a command prompt (cmd.exe) and running winget:
-```
+```bash
 winget install -e --id CaddyServer.Caddy
 ```
 
 ### MacOS:
 Setup the homebrew package manager (you can skip this step if you know you have it already):
-```
+```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
 Install caddy:
-```
+```bash
 brew install caddy
 ```
 
@@ -54,7 +54,7 @@ Once we've got caddy installed, we need to tell it how to behave. For that, we n
 ```
 
 Finally, go to the directory where you created `Caddyfile` and run the command:
-```
+```bash
 caddy run
 ```
 
