@@ -8,7 +8,7 @@ This change was supposedly made to improve security, but that claim feels a bit 
 
 Whatever the intention, the effect is clear: Foundry wants modules to work inside their standard game client and nowhere else. This move gives Foundry more control over their commercial ecosystem at the expense of what end users can do with the software they purchased.
 
-# The solution
+# Solution 1: Set up a reverse proxy
 
 The good news is that this limitation is relatively easy to fix.
 
@@ -61,3 +61,24 @@ caddy run
 Your server should be running. Now, all you need to do is give your players the new url location. It should be exactly the same as what you were sending before, but change the port (30000) to the new reverse proxy port (30030). 
 
 Everything should work exactly the same as before, except html pages will continue to be delivered properly.
+
+
+# Solution 2: Patch Foundry VTT
+
+Another approach is to patch Foundry's server handling directly. This avoids the need for a separate program, but it will need to be replaced each time you update Foundry to a new version.
+
+The file we need to edit is `express.mjs`, which is located inside the Foundry program directory, under `resources/app/dist/server/`.
+
+Search and find this command:
+
+```
+static#n(e,s){const t=mime.lookup(s.replace(/[\s.]+$/,""));"text/html"!==t&&"application/xhtml+xml"!==t||(logger.debug(`Serving ${s} with a Content-Type of "text/plain"`),e.contentType("text/plain"))}
+```
+
+...and replace it with this:
+
+```
+static#n(e,s){}
+```
+
+This removes the content type conversion completely, allowing HTML to be interpreted correctly again.
