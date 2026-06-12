@@ -8,9 +8,10 @@ This change was supposedly made to improve security, but that claim feels a bit 
 
 Whatever the intention, the effect is clear: Foundry wants modules to work inside their standard game client and nowhere else. This move gives Foundry more control over their commercial ecosystem at the expense of what end users can do with the software they purchased.
 
+The good news is that this limitation is relatively easy to fix.
+
 # Solution 1: Set up a reverse proxy
 
-The good news is that this limitation is relatively easy to fix.
 
 A "reverse proxy" is a program that sits between Foundry and your users. It can override the change made in v14.361, telling browsers to again interpret html correctly.
 
