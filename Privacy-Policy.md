@@ -112,8 +112,8 @@ This policy may be updated as the app changes. Material changes will be posted h
 
 ## Contact
 
-Tabula Mensa is developed by **[YOUR NAME]**.
+Tabula Mensa is developed by **this-gavagai (https://github.com/this-gavagai)**.
 
-Questions about this policy, or requests to delete data, can be sent to **[YOUR CONTACT EMAIL]**.
+Questions about this policy, or requests to delete data, can be sent to **gavagai911@gmail.com**.
 
 Issues may also be raised at <https://github.com/this-gavagai/foundryvtt-tm/issues>.
